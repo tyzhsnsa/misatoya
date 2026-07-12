@@ -7,182 +7,29 @@
   <title>ダイニング味郷家｜いわき市小名浜の町食堂</title>
   <meta name="description" content="仕事の合間に、早くてしっかり。親子丼と手作りカレーが人気の、いわき市小名浜の町食堂です。">
   <style>
-    :root {
-      --bg:#f7f1e7; --paper:#fffdf8; --ink:#261d16; --muted:#74685e;
-      --line:#ded2c3; --accent:#b4482f; --accent2:#d79b2b; --green:#486245;
-      --shadow:0 14px 34px rgba(47,31,19,.12);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    .wrap{width:min(1080px,calc(100% - 32px));margin:auto}
-    header{position:sticky;top:0;z-index:20;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-    .head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-weight:900;letter-spacing:.04em}
-    .brand small{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em}
-    .head-actions{display:flex;gap:8px}
-    .mini-btn{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-weight:800;font-size:13px}
-    .hero{padding:34px 0 24px}
-    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:900;font-size:13px;letter-spacing:.08em}
-    .eyebrow:before{content:"";width:22px;height:2px;background:var(--green)}
-    h1{font-size:clamp(36px,6vw,68px);line-height:1.1;margin:14px 0 18px;letter-spacing:-.04em}
-    .lead{font-size:clamp(17px,2.2vw,22px);font-weight:800;margin:0 0 12px}
-    .sub{color:var(--muted);margin:0 0 22px}
-    .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-    .facts span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800}
-    .actions{display:flex;flex-wrap:wrap;gap:10px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;font-weight:900}
-    .btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(180,72,47,.25)}
-    .btn.secondary{background:var(--paper);border:1px solid var(--line)}
-    .hero-photo{position:relative}
-    .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
-    .stamp{position:absolute;right:-10px;bottom:18px;background:var(--accent2);color:#24190e;border:4px solid var(--paper);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:1000;line-height:1.2;transform:rotate(5deg)}
-    section{padding:56px 0}
-    .section-title{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 10px}
-    .section-intro{margin:0 0 26px;color:var(--muted)}
-    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
-    .card .num{font-size:12px;font-weight:900;color:var(--accent);letter-spacing:.12em}
-    .card h3{font-size:23px;margin:8px 0 8px}
-    .card p{margin:0;color:var(--muted)}
-    .card.featured{border:2px solid var(--accent2);transform:translateY(-5px);box-shadow:var(--shadow)}
-    .worker{background:#2f3c2e;color:#fff}
-    .worker-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
-    .worker h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin:0 0 12px}
-    .worker p{color:rgba(255,255,255,.78)}
-    .points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .point{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
-    .point strong{display:block;font-size:18px;margin-bottom:4px}
-    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .info-list{margin:0;padding:0;list-style:none}
-    .info-list li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-    .info-list b{color:var(--muted)}
-    .notice{font-size:12px;color:var(--muted);margin-top:14px}
-    footer{padding:30px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-    .mobile-bar{display:none}
-    @media(max-width:760px){
-      .head-actions{display:none}
-      .hero{padding-top:22px}
-      .hero-grid,.worker-grid,.info-grid{grid-template-columns:1fr}
-      .hero-photo{order:-1}
-      .hero-photo img{border-radius:18px}
-      .stamp{width:86px;height:86px;font-size:14px;right:-4px}
-      .menu-grid{grid-template-columns:1fr}
-      .card.featured{transform:none}
-      .points{grid-template-columns:1fr 1fr}
-      section{padding:42px 0}
-      .mobile-bar{position:fixed;display:grid;grid-template-columns:1fr 1fr;gap:8px;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,248,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-      .mobile-bar a{min-height:48px;border-radius:10px;display:grid;place-items:center;font-weight:900}
-      .mobile-bar .map{background:var(--green);color:#fff}
-      .mobile-bar .call{background:var(--accent);color:#fff}
-    }
-    @media(max-width:420px){
-      .points{grid-template-columns:1fr}
-      .info-list li{grid-template-columns:86px 1fr}
-    }
+    :root{--bg:#f7f1e7;--paper:#fffdf8;--ink:#261d16;--muted:#74685e;--line:#ded2c3;--accent:#b4482f;--accent2:#d79b2b;--green:#486245;--shadow:0 14px 34px rgba(47,31,19,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:.04em}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em}.head-actions{display:flex;gap:8px}.mini-btn{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-weight:800;font-size:13px}
+    .hero{padding:34px 0 24px}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:900;font-size:13px;letter-spacing:.08em}.eyebrow:before{content:"";width:22px;height:2px;background:currentColor}h1{font-size:clamp(36px,6vw,68px);line-height:1.1;margin:14px 0 18px;letter-spacing:-.04em}.lead{font-size:clamp(17px,2.2vw,22px);font-weight:800;margin:0 0 12px}.sub{color:var(--muted);margin:0 0 22px}.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.facts span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;font-weight:900}.btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(180,72,47,.25)}.btn.secondary{background:var(--paper);border:1px solid var(--line)}
+    .hero-art{position:relative;aspect-ratio:4/3;border-radius:24px;background:radial-gradient(circle at 68% 24%,#fff8d6 0 14%,transparent 15%),linear-gradient(135deg,#7e4f28,#3d281b);box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center}.meal{display:flex;gap:18px;align-items:end;filter:drop-shadow(0 12px 12px rgba(0,0,0,.22));transform:rotate(-2deg)}.meal span{font-size:clamp(72px,11vw,124px);line-height:1}.photo-note{position:absolute;left:18px;top:18px;background:rgba(255,253,248,.92);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:900}.stamp{position:absolute;right:-10px;bottom:18px;background:var(--accent2);color:#24190e;border:4px solid var(--paper);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:1000;line-height:1.2;transform:rotate(5deg)}
+    section{padding:56px 0}.section-title{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 10px}.section-intro{margin:0 0 26px;color:var(--muted)}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}.card .num{font-size:12px;font-weight:900;color:var(--accent);letter-spacing:.12em}.card h3{font-size:23px;margin:8px 0}.card p{margin:0;color:var(--muted)}.card.featured{border:2px solid var(--accent2);transform:translateY(-5px);box-shadow:var(--shadow)}
+    .worker{background:#2f3c2e;color:#fff}.worker-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}.worker h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin:0 0 12px}.worker p{color:rgba(255,255,255,.78)}.points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.point{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}.point strong{display:block;font-size:18px;margin-bottom:4px}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info-list{margin:0;padding:0;list-style:none}.info-list li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.info-list b{color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:14px}footer{padding:30px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.mobile-bar{display:none}
+    @media(max-width:760px){.head-actions{display:none}.hero{padding-top:22px}.hero-grid,.worker-grid,.info-grid{grid-template-columns:1fr}.hero-art{order:-1;border-radius:18px}.stamp{width:86px;height:86px;font-size:14px;right:-4px}.menu-grid{grid-template-columns:1fr}.card.featured{transform:none}.points{grid-template-columns:1fr 1fr}section{padding:42px 0}.mobile-bar{position:fixed;display:grid;grid-template-columns:1fr 1fr;gap:8px;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,248,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.mobile-bar a{min-height:48px;border-radius:10px;display:grid;place-items:center;font-weight:900}.mobile-bar .map{background:var(--green);color:#fff}.mobile-bar .call{background:var(--accent);color:#fff}}
+    @media(max-width:420px){.points{grid-template-columns:1fr}.info-list li{grid-template-columns:86px 1fr}}
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap head">
-    <div class="brand">ダイニング味郷家<small>DINING MISATOYA</small></div>
-    <div class="head-actions">
-      <a class="mini-btn" href="#menu">人気メニュー</a>
-      <a class="mini-btn" href="#access">店舗情報</a>
-    </div>
-  </div>
-</header>
-
+<header><div class="wrap head"><div class="brand">ダイニング味郷家<small>DINING MISATOYA</small></div><div class="head-actions"><a class="mini-btn" href="#menu">人気メニュー</a><a class="mini-btn" href="#access">店舗情報</a></div></div></header>
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">いわき市小名浜の町食堂</span>
-        <h1>早くて、安くて、<br>しっかり満腹。</h1>
-        <p class="lead">親子丼と手作りカレーが人気です。</p>
-        <p class="sub">仕事の途中や、コンビニ弁当では少し物足りない日に。気取らず、温かい食事をどうぞ。</p>
-        <div class="facts">
-          <span>駐車場あり</span><span>一人でも入りやすい</span><span>しっかりボリューム</span>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">Googleマップで行く</a>
-          <a class="btn secondary" href="tel:0246513836">電話する</a>
-        </div>
-      </div>
-      <div class="hero-photo">
-        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR1HPD8/Pz5PUk9YQHJhdkdoZHFdfk56j4aZmZqTZ5x...TRUNCATED_FOR_BREVITY..." alt="手作りカレーとミニラーメンのセット">
-        <div class="stamp">仕事の合間に<br>うれしい一食</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="menu">
-    <div class="wrap">
-      <p class="eyebrow">POPULAR MENU</p>
-      <h2 class="section-title">まず食べてほしい、三つ。</h2>
-      <p class="section-intro">何でも増やすより、みさとやらしい定番を分かりやすく。</p>
-      <div class="menu-grid">
-        <article class="card featured"><span class="num">NO.1</span><h3>親子丼</h3><p>ふんわり卵と鶏肉で、ご飯が進む定番。仕事中の昼食にも食べやすい一杯です。</p></article>
-        <article class="card"><span class="num">NO.2</span><h3>手作りカレー</h3><p>しっかりした量と、温かい家庭的な味。ミニラーメンとの組み合わせもおすすめです。</p></article>
-        <article class="card"><span class="num">PLUS ONE</span><h3>ミニラーメン</h3><p>丼やカレーに、温かい汁物をもう一品。満足感を高める人気の組み合わせです。</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="worker">
-    <div class="wrap worker-grid">
-      <div>
-        <p class="eyebrow" style="color:#d8c97a">FOR WORKERS</p>
-        <h2>働く人に、<br>ちょうどいい食堂。</h2>
-        <p>派手さよりも、早さ・量・温かさ。毎日の昼食や仕事帰りに使いやすい、地域の穴場です。</p>
-      </div>
-      <div class="points">
-        <div class="point"><strong>提供が早い</strong><span>休憩時間にも立ち寄りやすい</span></div>
-        <div class="point"><strong>しっかり満腹</strong><span>丼・カレー・麺の組み合わせ</span></div>
-        <div class="point"><strong>気取らない</strong><span>一人でも入りやすい町食堂</span></div>
-        <div class="point"><strong>駐車場あり</strong><span>車での仕事途中にも便利</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="access">
-    <div class="wrap">
-      <p class="eyebrow">SHOP INFORMATION</p>
-      <h2 class="section-title">店舗情報</h2>
-      <div class="info-grid">
-        <div class="card">
-          <ul class="info-list">
-            <li><b>店名</b><span>ダイニング味郷家</span></li>
-            <li><b>住所</b><span>福島県いわき市小名浜花畑町48-18</span></li>
-            <li><b>電話</b><span><a href="tel:0246513836">0246-51-3836</a></span></li>
-            <li><b>営業時間</b><span>昼 11:00〜14:00<br>夜 17:00〜21:00</span></li>
-            <li><b>駐車場</b><span>あり</span></li>
-          </ul>
-          <p class="notice">営業時間・休業日は変更になる場合があります。来店前に電話またはGoogleマップでご確認ください。</p>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;font-size:24px">迷わず来店できます</h3>
-          <p style="color:var(--muted)">初めての方はGoogleマップを開くと便利です。</p>
-          <div class="actions">
-            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">地図を開く</a>
-            <a class="btn secondary" href="tel:0246513836">0246-51-3836</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="hero"><div class="wrap hero-grid">
+    <div><span class="eyebrow">いわき市小名浜の町食堂</span><h1>早くて、安くて、<br>しっかり満腹。</h1><p class="lead">親子丼と手作りカレーが人気です。</p><p class="sub">仕事の途中や、コンビニ弁当では少し物足りない日に。気取らず、温かい食事をどうぞ。</p><div class="facts"><span>駐車場あり</span><span>一人でも入りやすい</span><span>しっかりボリューム</span></div><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">Googleマップで行く</a><a class="btn secondary" href="tel:0246513836">電話する</a></div></div>
+    <div class="hero-art" role="img" aria-label="カレーとミニラーメンのイメージ"><div class="photo-note">実物写真へ差し替え予定</div><div class="meal"><span>🍛</span><span>🍜</span></div><div class="stamp">仕事の合間に<br>うれしい一食</div></div>
+  </div></section>
+  <section id="menu"><div class="wrap"><p class="eyebrow">POPULAR MENU</p><h2 class="section-title">まず食べてほしい、三つ。</h2><p class="section-intro">何でも増やすより、みさとやらしい定番を分かりやすく。</p><div class="menu-grid"><article class="card featured"><span class="num">NO.1</span><h3>親子丼</h3><p>ふんわり卵と鶏肉で、ご飯が進む定番。仕事中の昼食にも食べやすい一杯です。</p></article><article class="card"><span class="num">NO.2</span><h3>手作りカレー</h3><p>しっかりした量と、温かい家庭的な味。ミニラーメンとの組み合わせもおすすめです。</p></article><article class="card"><span class="num">PLUS ONE</span><h3>ミニラーメン</h3><p>丼やカレーに、温かい汁物をもう一品。満足感を高める人気の組み合わせです。</p></article></div></div></section>
+  <section class="worker"><div class="wrap worker-grid"><div><p class="eyebrow" style="color:#d8c97a">FOR WORKERS</p><h2>働く人に、<br>ちょうどいい食堂。</h2><p>派手さよりも、早さ・量・温かさ。毎日の昼食や仕事帰りに使いやすい、地域の穴場です。</p></div><div class="points"><div class="point"><strong>提供が早い</strong><span>休憩時間にも立ち寄りやすい</span></div><div class="point"><strong>しっかり満腹</strong><span>丼・カレー・麺の組み合わせ</span></div><div class="point"><strong>気取らない</strong><span>一人でも入りやすい町食堂</span></div><div class="point"><strong>駐車場あり</strong><span>車での仕事途中にも便利</span></div></div></div></section>
+  <section id="access"><div class="wrap"><p class="eyebrow">SHOP INFORMATION</p><h2 class="section-title">店舗情報</h2><div class="info-grid"><div class="card"><ul class="info-list"><li><b>店名</b><span>ダイニング味郷家</span></li><li><b>住所</b><span>福島県いわき市小名浜花畑町48-18</span></li><li><b>電話</b><span><a href="tel:0246513836">0246-51-3836</a></span></li><li><b>営業時間</b><span>昼 11:00〜14:00<br>夜 17:00〜21:00</span></li><li><b>駐車場</b><span>あり</span></li></ul><p class="notice">営業時間・休業日は変更になる場合があります。来店前に電話またはGoogleマップでご確認ください。</p></div><div class="card"><h3 style="margin-top:0;font-size:24px">迷わず来店できます</h3><p style="color:var(--muted)">初めての方はGoogleマップを開くと便利です。</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">地図を開く</a><a class="btn secondary" href="tel:0246513836">0246-51-3836</a></div></div></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap">© ダイニング味郷家<br>このページは店舗確認用の試作サイトです。</div>
-</footer>
-
-<div class="mobile-bar">
-  <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">地図を開く</a>
-  <a class="call" href="tel:0246513836">電話する</a>
-</div>
-</body>
-</html>
+<footer><div class="wrap">© ダイニング味郷家<br>このページは店舗確認用の試作サイトです。</div></footer>
+<div class="mobile-bar"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">地図を開く</a><a class="call" href="tel:0246513836">電話する</a></div>
+</body></html>
