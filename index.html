@@ -1,807 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ダイニング味郷家｜福島県いわき市の食堂・居酒屋・定食 — 改修モックアップ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  :root {
-    --bg: #FAF6EE;
-    --ink: #2A1F14;
-    --ink-soft: #6B5D4D;
-    --brown: #5C3A1E;
-    --brown-deep: #3A2410;
-    --accent: #C8553D;
-    --accent-soft: #F4DCC8;
-    --gold: #B8862B;
-    --line: #E5DBC8;
-    --card: #FFFFFF;
-    --green: #4A6741;
-  }
-  * { font-family: "Noto Sans JP", sans-serif; }
-  .font-serif-jp { font-family: "Noto Serif JP", serif; }
-  body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
-  .container-x { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-  /* Header */
-  .site-header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(250, 246, 238, 0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .site-header .logo-mark {
-    width: 40px; height: 40px;
-    background: var(--brown);
-    color: var(--accent-soft);
-    display: flex; align-items: center; justify-content: center;
-    font-family: "Noto Serif JP", serif;
-    font-size: 22px; font-weight: 700;
-    border-radius: 4px;
-  }
-  .nav-link {
-    color: var(--ink); font-weight: 500;
-    font-size: 14px; transition: color .2s;
-  }
-  .nav-link:hover { color: var(--accent); }
-  .btn-call {
-    background: var(--accent); color: white;
-    padding: 8px 16px; border-radius: 6px;
-    font-weight: 700; font-size: 13px;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: background .2s;
-  }
-  .btn-call:hover { background: #B04830; }
-
-  /* Hero */
-  .hero {
-    background:
-      linear-gradient(180deg, rgba(58,36,16,0.7) 0%, rgba(58,36,16,0.4) 50%, rgba(58,36,16,0.85) 100%),
-      #6B4A2A;
-    color: white;
-    position: relative;
-    overflow: hidden;
-    min-height: 560px;
-    display: flex; align-items: center;
-  }
-  /* 写真が入った後のHero想定：背景に外観写真 */
-  .hero-bg-placeholder {
-    position: absolute; inset: 0;
-    background:
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 10px, transparent 10px, transparent 20px),
-      linear-gradient(135deg, #5C3A1E 0%, #3A2410 100%);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .hero-bg-placeholder .label {
-    background: rgba(255,255,255,0.1);
-    border: 1px dashed rgba(255,255,255,0.4);
-    padding: 12px 24px; border-radius: 6px;
-    font-size: 13px; color: rgba(255,255,255,0.7);
-  }
-  .hero-content { position: relative; z-index: 1; }
-
-  .eyebrow-hero {
-    display: inline-block;
-    background: var(--accent); color: white;
-    padding: 4px 12px; border-radius: 4px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-  }
-  .hero h1 {
-    font-family: "Noto Serif JP", serif;
-    font-size: 56px; font-weight: 700; line-height: 1.15;
-    margin-top: 16px; letter-spacing: 0.02em;
-  }
-  .hero-tagline {
-    font-family: "Noto Serif JP", serif;
-    font-size: 22px; font-weight: 500;
-    margin-top: 16px; line-height: 1.5;
-    color: rgba(255,255,255,0.95);
-  }
-  .hero-features {
-    display: flex; gap: 24px; flex-wrap: wrap;
-    margin-top: 24px;
-    font-size: 13px; color: rgba(255,255,255,0.85);
-  }
-  .hero-features .feat { display: flex; align-items: center; gap: 6px; }
-  .hero-cta {
-    display: flex; gap: 12px; flex-wrap: wrap;
-    margin-top: 32px;
-  }
-  .btn-primary-hero {
-    background: var(--accent); color: white;
-    padding: 16px 28px; border-radius: 8px;
-    font-weight: 700; font-size: 16px;
-    box-shadow: 0 4px 14px rgba(200,85,61,0.4);
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: all .2s;
-  }
-  .btn-primary-hero:hover { background: #B04830; transform: translateY(-1px); }
-  .btn-secondary-hero {
-    background: rgba(255,255,255,0.1); color: white;
-    padding: 16px 28px; border-radius: 8px;
-    font-weight: 700; font-size: 16px;
-    border: 1px solid rgba(255,255,255,0.3);
-    backdrop-filter: blur(4px);
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: all .2s;
-  }
-  .btn-secondary-hero:hover { background: rgba(255,255,255,0.2); }
-
-  /* 営業状態バッジ */
-  .open-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(74, 103, 65, 0.85);
-    color: white; padding: 6px 14px;
-    border-radius: 999px; font-size: 12px; font-weight: 700;
-    margin-top: 20px;
-  }
-  .open-badge::before {
-    content: ""; width: 8px; height: 8px;
-    background: #6EE76E; border-radius: 999px;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
-
-  /* Sections */
-  .section { padding: 80px 0; }
-  .eyebrow {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.18em;
-    color: var(--accent); text-transform: uppercase;
-  }
-  .section h2 {
-    font-family: "Noto Serif JP", serif;
-    font-size: 36px; font-weight: 700; color: var(--brown-deep);
-    line-height: 1.3; margin-top: 12px;
-  }
-  .section .lead {
-    color: var(--ink-soft); font-size: 16px; margin-top: 16px; line-height: 1.8;
-  }
-
-  /* 写真プレースホルダー（明確に「ここに何を入れるか」を示す） */
-  .photo-placeholder {
-    background:
-      repeating-linear-gradient(45deg, #F0E8D8 0, #F0E8D8 8px, #FAF6EE 8px, #FAF6EE 16px);
-    border: 2px dashed var(--gold);
-    border-radius: 12px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 24px;
-    color: var(--brown);
-    position: relative;
-    min-height: 200px;
-  }
-  .photo-placeholder .icon {
-    width: 32px; height: 32px;
-    color: var(--gold); margin-bottom: 8px;
-  }
-  .photo-placeholder .title {
-    font-weight: 700; font-size: 13px;
-    color: var(--brown);
-  }
-  .photo-placeholder .hint {
-    font-size: 11px; color: var(--ink-soft);
-    margin-top: 4px;
-  }
-
-  /* About */
-  .about-section { background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .owner-card {
-    display: flex; gap: 24px; align-items: center;
-    background: var(--bg); border-radius: 16px;
-    padding: 24px;
-  }
-  .owner-avatar {
-    width: 100px; height: 100px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #F0E8D8, var(--accent-soft));
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  /* Menu */
-  .menu-card {
-    background: white; border-radius: 12px;
-    overflow: hidden; border: 1px solid var(--line);
-    transition: transform .25s, box-shadow .25s;
-  }
-  .menu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(58,36,16,0.1); }
-  .menu-card .photo {
-    aspect-ratio: 4/3;
-  }
-  .menu-card .body {
-    padding: 16px 20px;
-  }
-  .menu-card .name {
-    font-family: "Noto Serif JP", serif;
-    font-size: 18px; font-weight: 700; color: var(--brown-deep);
-  }
-  .menu-card .desc {
-    font-size: 13px; color: var(--ink-soft);
-    margin-top: 6px; line-height: 1.6;
-  }
-  .menu-card .price {
-    font-family: "Noto Serif JP", serif;
-    font-size: 22px; font-weight: 700; color: var(--accent);
-    margin-top: 10px;
-  }
-  .menu-card .price .yen { font-size: 14px; color: var(--ink-soft); }
-  .menu-card .feature-tag {
-    display: inline-block; font-size: 11px;
-    background: var(--accent-soft); color: var(--accent);
-    padding: 2px 8px; border-radius: 4px;
-    margin-top: 8px; font-weight: 700;
-  }
-
-  /* Gallery */
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: 200px 200px;
-    gap: 12px;
-  }
-  .gallery-grid > :nth-child(1) { grid-column: span 2; grid-row: span 2; }
-  .gallery-grid > :nth-child(4) { grid-column: span 2; }
-
-  /* Recommendation */
-  .recommend-card {
-    background: white; border: 1px solid var(--line);
-    border-radius: 12px; padding: 24px;
-    text-align: center;
-  }
-  .recommend-icon {
-    width: 56px; height: 56px;
-    background: var(--accent-soft); color: var(--accent);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 12px;
-  }
-
-  /* Access */
-  .access-section { background: linear-gradient(180deg, var(--bg) 0%, #F4ECD8 100%); }
-  .info-table {
-    background: white; border-radius: 12px;
-    overflow: hidden; border: 1px solid var(--line);
-  }
-  .info-row {
-    display: grid; grid-template-columns: 140px 1fr;
-    border-bottom: 1px solid var(--line);
-    padding: 14px 20px;
-    font-size: 14px;
-  }
-  .info-row:last-child { border-bottom: none; }
-  .info-row .key {
-    color: var(--ink-soft); font-weight: 700;
-    font-size: 13px;
-  }
-  .info-row .val { color: var(--ink); }
-  .info-row .val strong { color: var(--brown-deep); }
-
-  /* Map */
-  .map-embed {
-    background: white; border: 1px solid var(--line);
-    border-radius: 12px; padding: 8px;
-    aspect-ratio: 16/9;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    color: var(--ink-soft); font-size: 13px;
-  }
-  .map-embed iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    border-radius: 8px;
-  }
-
-  /* CTA section */
-  .cta-section {
-    background: var(--brown-deep); color: white;
-    padding: 60px 0;
-    position: relative; overflow: hidden;
-  }
-  .cta-section::before {
-    content: ""; position: absolute;
-    top: -50px; right: -50px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(200,85,61,0.18) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  /* Footer */
-  footer {
-    background: var(--brown-deep); color: rgba(255,255,255,0.7);
-    padding: 40px 0; font-size: 13px;
-  }
-
-  /* Floating CTA (mobile) */
-  .float-cta {
-    position: fixed; bottom: 16px; left: 16px; right: 16px;
-    background: var(--accent); color: white;
-    padding: 14px; border-radius: 10px;
-    text-align: center; font-weight: 700;
-    box-shadow: 0 6px 20px rgba(200,85,61,0.4);
-    display: none;
-    z-index: 90;
-  }
-  @media (max-width: 768px) {
-    .float-cta { display: block; }
-    .hero h1 { font-size: 36px; }
-    .hero-tagline { font-size: 16px; }
-    .gallery-grid {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 160px 160px 160px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ダイニング味郷家｜いわき市小名浜の町食堂</title>
+  <meta name="description" content="仕事の合間に、早くてしっかり。親子丼と手作りカレーが人気の、いわき市小名浜の町食堂です。">
+  <style>
+    :root {
+      --bg:#f7f1e7; --paper:#fffdf8; --ink:#261d16; --muted:#74685e;
+      --line:#ded2c3; --accent:#b4482f; --accent2:#d79b2b; --green:#486245;
+      --shadow:0 14px 34px rgba(47,31,19,.12);
     }
-    .gallery-grid > :nth-child(1) { grid-column: span 2; grid-row: span 1; }
-    .gallery-grid > :nth-child(4) { grid-column: span 2; }
-  }
-</style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:900;letter-spacing:.04em}
+    .brand small{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em}
+    .head-actions{display:flex;gap:8px}
+    .mini-btn{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-weight:800;font-size:13px}
+    .hero{padding:34px 0 24px}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:900;font-size:13px;letter-spacing:.08em}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--green)}
+    h1{font-size:clamp(36px,6vw,68px);line-height:1.1;margin:14px 0 18px;letter-spacing:-.04em}
+    .lead{font-size:clamp(17px,2.2vw,22px);font-weight:800;margin:0 0 12px}
+    .sub{color:var(--muted);margin:0 0 22px}
+    .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+    .facts span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;font-weight:900}
+    .btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(180,72,47,.25)}
+    .btn.secondary{background:var(--paper);border:1px solid var(--line)}
+    .hero-photo{position:relative}
+    .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
+    .stamp{position:absolute;right:-10px;bottom:18px;background:var(--accent2);color:#24190e;border:4px solid var(--paper);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:1000;line-height:1.2;transform:rotate(5deg)}
+    section{padding:56px 0}
+    .section-title{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 10px}
+    .section-intro{margin:0 0 26px;color:var(--muted)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+    .card .num{font-size:12px;font-weight:900;color:var(--accent);letter-spacing:.12em}
+    .card h3{font-size:23px;margin:8px 0 8px}
+    .card p{margin:0;color:var(--muted)}
+    .card.featured{border:2px solid var(--accent2);transform:translateY(-5px);box-shadow:var(--shadow)}
+    .worker{background:#2f3c2e;color:#fff}
+    .worker-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+    .worker h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin:0 0 12px}
+    .worker p{color:rgba(255,255,255,.78)}
+    .points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .point{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
+    .point strong{display:block;font-size:18px;margin-bottom:4px}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .info-list{margin:0;padding:0;list-style:none}
+    .info-list li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .info-list b{color:var(--muted)}
+    .notice{font-size:12px;color:var(--muted);margin-top:14px}
+    footer{padding:30px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+    .mobile-bar{display:none}
+    @media(max-width:760px){
+      .head-actions{display:none}
+      .hero{padding-top:22px}
+      .hero-grid,.worker-grid,.info-grid{grid-template-columns:1fr}
+      .hero-photo{order:-1}
+      .hero-photo img{border-radius:18px}
+      .stamp{width:86px;height:86px;font-size:14px;right:-4px}
+      .menu-grid{grid-template-columns:1fr}
+      .card.featured{transform:none}
+      .points{grid-template-columns:1fr 1fr}
+      section{padding:42px 0}
+      .mobile-bar{position:fixed;display:grid;grid-template-columns:1fr 1fr;gap:8px;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,248,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+      .mobile-bar a{min-height:48px;border-radius:10px;display:grid;place-items:center;font-weight:900}
+      .mobile-bar .map{background:var(--green);color:#fff}
+      .mobile-bar .call{background:var(--accent);color:#fff}
+    }
+    @media(max-width:420px){
+      .points{grid-template-columns:1fr}
+      .info-list li{grid-template-columns:86px 1fr}
+    }
+  </style>
 </head>
 <body>
-
-<!-- モックアップバナー -->
-<div style="background: var(--brown-deep); color: #FBBF24; text-align: center; padding: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;">
-  ※ 改修案モックアップ — 写真は差し替え前提。枠線内の文言は撮影時のガイドです
-</div>
-
-<!-- ============ HEADER ============ -->
-<header class="site-header">
-  <div class="container-x py-3 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-3">
-      <div class="logo-mark">味</div>
-      <div>
-        <div class="font-serif-jp font-bold text-base" style="color: var(--brown-deep);">ダイニング味郷家</div>
-        <div class="text-xs text-gray-500">いわき市小名浜｜食堂・居酒屋</div>
-      </div>
-    </a>
-    <nav class="hidden md:flex items-center gap-8">
-      <a href="#about" class="nav-link">お店について</a>
-      <a href="#menu" class="nav-link">メニュー</a>
-      <a href="#gallery" class="nav-link">店内・料理</a>
-      <a href="#access" class="nav-link">アクセス</a>
-    </nav>
-    <a href="tel:0246-51-3836" class="btn-call">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      0246-51-3836
-    </a>
+<header>
+  <div class="wrap head">
+    <div class="brand">ダイニング味郷家<small>DINING MISATOYA</small></div>
+    <div class="head-actions">
+      <a class="mini-btn" href="#menu">人気メニュー</a>
+      <a class="mini-btn" href="#access">店舗情報</a>
+    </div>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <!-- 外観写真想定の背景エリア -->
-  <div class="hero-bg-placeholder">
-    <div class="label">📷 外観写真（昼）を背景に設定予定</div>
-  </div>
-
-  <div class="container-x hero-content">
-    <span class="eyebrow-hero">福島県いわき市小名浜</span>
-
-    <h1>
-      ダイニング<br/>
-      味郷家
-    </h1>
-
-    <p class="hero-tagline">
-      手作りの温かい料理を、<br/>
-      気軽に楽しめる地元の食堂。
-    </p>
-
-    <!-- 営業状態バッジ（実装時はJSで現在時刻に合わせて動的表示） -->
-    <div class="open-badge">営業中 / 17:00〜21:00</div>
-
-    <div class="hero-features">
-      <div class="feat">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-        予約不要・飛び込み歓迎
-      </div>
-      <div class="feat">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-        駐車場あり
-      </div>
-      <div class="feat">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-        カウンター・テーブル席
-      </div>
-    </div>
-
-    <div class="hero-cta">
-      <a href="tel:0246-51-3836" class="btn-primary-hero">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        電話でお問い合わせ
-      </a>
-      <a href="#access" class="btn-secondary-hero">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        アクセスを見る
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section class="section about-section" id="about">
-  <div class="container-x">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-
-      <!-- 左：店主写真 -->
-      <div class="photo-placeholder" style="aspect-ratio: 4/5; min-height: 320px;">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <div class="title">店主の写真</div>
-        <div class="hint">エプロン姿、厨房で調理中など</div>
-      </div>
-
-      <!-- 右：テキスト -->
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">ABOUT</span>
-        <h2>手作りの料理で、<br/>気軽にほっとできる場所へ。</h2>
-        <div class="lead">
-          味郷家は、親子丼やラーメン、定食メニューなど、家庭的で食べやすい料理を大切にするお店です。お昼の食事にも、仕事帰りの一杯にも、気軽に立ち寄れる雰囲気を目指しています。
+        <span class="eyebrow">いわき市小名浜の町食堂</span>
+        <h1>早くて、安くて、<br>しっかり満腹。</h1>
+        <p class="lead">親子丼と手作りカレーが人気です。</p>
+        <p class="sub">仕事の途中や、コンビニ弁当では少し物足りない日に。気取らず、温かい食事をどうぞ。</p>
+        <div class="facts">
+          <span>駐車場あり</span><span>一人でも入りやすい</span><span>しっかりボリューム</span>
         </div>
-
-        <!-- こだわり3点 -->
-        <div class="mt-8 space-y-4">
-          <div class="flex gap-3">
-            <div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0" style="background: var(--accent-soft);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8553D" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div>
-              <div class="font-bold text-base" style="color: var(--brown-deep);">手作りの家庭的な味</div>
-              <div class="text-sm text-gray-600 mt-1">出汁は毎朝手作り。化学調味料に頼らない、素直な味わい。</div>
-            </div>
-          </div>
-
-          <div class="flex gap-3">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--accent-soft);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8553D" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div>
-              <div class="font-bold text-base" style="color: var(--brown-deep);">一人でも家族でも入りやすい</div>
-              <div class="text-sm text-gray-600 mt-1">カウンターもテーブル席も。気取らず立ち寄れる空間です。</div>
-            </div>
-          </div>
-
-          <div class="flex gap-3">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--accent-soft);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8553D" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div>
-              <div class="font-bold text-base" style="color: var(--brown-deep);">地元に根ざした営業</div>
-              <div class="text-sm text-gray-600 mt-1">いわき市のお客様に長く親しまれてきた、地域密着の食堂です。</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 店主の一言 -->
-        <div class="owner-card mt-8">
-          <div class="owner-avatar">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5C3A1E" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-          </div>
-          <div>
-            <div class="text-xs text-gray-500 mb-1">店主からの一言</div>
-            <p class="font-serif-jp text-sm leading-relaxed" style="color: var(--brown-deep);">
-              「特別な日だけでなく、日常の中で『また来たい』と思っていただける料理と空間を届けていきたいです。」
-            </p>
-            <div class="text-xs text-gray-500 mt-2">— 味郷家 店主</div>
-          </div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">Googleマップで行く</a>
+          <a class="btn secondary" href="tel:0246513836">電話する</a>
         </div>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ MENU ============ -->
-<section class="section" id="menu">
-  <div class="container-x">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="eyebrow">MENU</span>
-      <h2>おすすめメニュー</h2>
-      <p class="lead">手作りの温かい料理。いわき市にお住まいの方、仕事帰りの方、ぜひ一度お立ち寄りください。</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6 mt-12">
-
-      <!-- 親子丼 -->
-      <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">親子丼の写真</div>
-          <div class="hint">出来立て、湯気が立つくらい</div>
-        </div>
-        <div class="body">
-          <div class="name">親子丼</div>
-          <div class="desc">地元の卵を使用、出汁は毎朝手作り。ふんわり卵とだしの香りが広がる、どこか懐かしい定番メニュー。</div>
-          <div class="price"><span class="yen">¥</span>780</div>
-          <div class="feature-tag">看板メニュー</div>
-        </div>
-      </article>
-
-      <!-- ラーメン -->
-      <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">ラーメンの写真</div>
-          <div class="hint">チャーシューが見える角度</div>
-        </div>
-        <div class="body">
-          <div class="name">ラーメン</div>
-          <div class="desc">食事にも締めにも合う、ほっとする味わいの一杯。チャーシューの旨味が溶け込んだスープが特徴。</div>
-          <div class="price"><span class="yen">¥</span>750</div>
-        </div>
-      </article>
-
-      <!-- 定食 -->
-      <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">定食の写真</div>
-          <div class="hint">ご飯・おかず・汁物が並んだ状態</div>
-        </div>
-        <div class="body">
-          <div class="name">日替わり定食</div>
-          <div class="desc">ご飯・おかず・汁物付きでしっかり食べたい方に。その日の料理はお電話でお問い合わせください。</div>
-          <div class="price"><span class="yen">¥</span>900</div>
-        </div>
-      </article>
-
-      <!-- 季節限定 -->
-      <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">季節メニューの写真</div>
-          <div class="hint">現在提供中の一品</div>
-        </div>
-        <div class="body">
-          <div class="name">季節限定メニュー</div>
-          <div class="desc">旬の食材を使った期間限定の一品。提供時期はお店にお問い合わせください。</div>
-          <div class="price"><span class="yen">¥</span>980<span class="text-sm text-gray-400">〜</span></div>
-          <div class="feature-tag">期間限定</div>
-        </div>
-      </article>
-
-    </div>
-
-    <p class="text-center text-sm text-gray-500 mt-10">
-      ※ 表示価格は税込です。メニュー内容は季節により変更される場合があります。
-    </p>
-  </div>
-</section>
-
-<!-- ============ GALLERY ============ -->
-<section class="section" id="gallery" style="background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%); border-top: 1px solid var(--line);">
-  <div class="container-x">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="eyebrow">GALLERY</span>
-      <h2>料理とお店の雰囲気</h2>
-      <p class="lead">写真は実データに差し替え予定。枠内のガイドを見て撮影ください。</p>
-    </div>
-
-    <div class="gallery-grid mt-12">
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
-        <div class="title">外観写真（大）</div>
-        <div class="hint">昼・正面から</div>
-      </div>
-
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
-        <div class="title">カウンター席</div>
-        <div class="hint">座った視点でも</div>
-      </div>
-
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
-        <div class="title">テーブル席</div>
-        <div class="hint">食事風景があれば</div>
-      </div>
-
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <div class="title">看板メニュー集合写真</div>
-        <div class="hint">親子丼・ラーメン・定食を並べて</div>
-      </div>
-
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <div class="title">もう一品</div>
-        <div class="hint">店主のおすすめ</div>
+      <div class="hero-photo">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR1HPD8/Pz5PUk9YQHJhdkdoZHFdfk56j4aZmZqTZ5x...TRUNCATED_FOR_BREVITY..." alt="手作りカレーとミニラーメンのセット">
+        <div class="stamp">仕事の合間に<br>うれしい一食</div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ RECOMMEND ============ -->
-<section class="section">
-  <div class="container-x">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="eyebrow">RECOMMEND</span>
-      <h2>こんな方におすすめ</h2>
-      <p class="lead">日常の食事から、仕事帰り、観光・移動中の立ち寄りまで。</p>
-    </div>
-
-    <div class="grid md:grid-cols-4 gap-6 mt-12">
-      <div class="recommend-card">
-        <div class="recommend-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-        <div class="font-serif-jp font-bold text-base mt-2" style="color: var(--brown-deep);">一人でゆっくり</div>
-        <p class="text-xs text-gray-600 mt-2">カウンター席で、気兼ねなく食事を。</p>
-      </div>
-
-      <div class="recommend-card">
-        <div class="recommend-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <div class="font-serif-jp font-bold text-base mt-2" style="color: var(--brown-deep);">家族で食事</div>
-        <p class="text-xs text-gray-600 mt-2">テーブル席で、ゆっくりお食事を。</p>
-      </div>
-
-      <div class="recommend-card">
-        <div class="recommend-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 7v6c0 5.5 4 9 8 10 4-1 8-4.5 8-10V7l-8-5z"/></svg>
-        </div>
-        <div class="font-serif-jp font-bold text-base mt-2" style="color: var(--brown-deep);">地元のお店探し</div>
-        <p class="text-xs text-gray-600 mt-2">いわきの日常に寄り添う食堂です。</p>
-      </div>
-
-      <div class="recommend-card">
-        <div class="recommend-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-        </div>
-        <div class="font-serif-jp font-bold text-base mt-2" style="color: var(--brown-deep);">仕事・観光の途中</div>
-        <p class="text-xs text-gray-600 mt-2">駐車場あり。サッと立ち寄れます。</p>
+  <section id="menu">
+    <div class="wrap">
+      <p class="eyebrow">POPULAR MENU</p>
+      <h2 class="section-title">まず食べてほしい、三つ。</h2>
+      <p class="section-intro">何でも増やすより、みさとやらしい定番を分かりやすく。</p>
+      <div class="menu-grid">
+        <article class="card featured"><span class="num">NO.1</span><h3>親子丼</h3><p>ふんわり卵と鶏肉で、ご飯が進む定番。仕事中の昼食にも食べやすい一杯です。</p></article>
+        <article class="card"><span class="num">NO.2</span><h3>手作りカレー</h3><p>しっかりした量と、温かい家庭的な味。ミニラーメンとの組み合わせもおすすめです。</p></article>
+        <article class="card"><span class="num">PLUS ONE</span><h3>ミニラーメン</h3><p>丼やカレーに、温かい汁物をもう一品。満足感を高める人気の組み合わせです。</p></article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ ACCESS ============ -->
-<section class="section access-section" id="access">
-  <div class="container-x">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="eyebrow">ACCESS</span>
-      <h2>アクセス・営業情報</h2>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8 mt-12">
-
-      <!-- 左：基本情報テーブル -->
+  <section class="worker">
+    <div class="wrap worker-grid">
       <div>
-        <div class="info-table">
-          <div class="info-row">
-            <div class="key">店舗名</div>
-            <div class="val"><strong>ダイニング味郷家</strong></div>
-          </div>
-          <div class="info-row">
-            <div class="key">ジャンル</div>
-            <div class="val">食堂・居酒屋・定食</div>
-          </div>
-          <div class="info-row">
-            <div class="key">住所</div>
-            <div class="val">福島県いわき市小名浜花畑町48-18</div>
-          </div>
-          <div class="info-row">
-            <div class="key">電話番号</div>
-            <div class="val">
-              <a href="tel:0246-51-3836" class="text-orange-700 font-bold underline">0246-51-3836</a>
-            </div>
-          </div>
-          <div class="info-row">
-            <div class="key">営業時間</div>
-            <div class="val">
-              <div>昼：11:00 〜 14:00</div>
-              <div>夜：17:00 〜 21:00</div>
-            </div>
-          </div>
-          <div class="info-row">
-            <div class="key">定休日</div>
-            <div class="val">不定休</div>
-          </div>
-          <div class="info-row">
-            <div class="key">予約</div>
-            <div class="val"><strong style="color: var(--accent);">予約不要</strong>・飛び込み大歓迎</div>
-          </div>
-          <div class="info-row">
-            <div class="key">駐車場</div>
-            <div class="val">あり</div>
-          </div>
-          <div class="info-row">
-            <div class="key">席数</div>
-            <div class="val">カウンター席・テーブル席</div>
-          </div>
-          <div class="info-row">
-            <div class="key">平均予算</div>
-            <div class="val">
-              <div>昼：¥800 〜 ¥1,000</div>
-              <div>夜：¥1,500 〜 ¥2,500</div>
-            </div>
-          </div>
-        </div>
-
-        <a href="tel:0246-51-3836" class="btn-call mt-6 inline-flex" style="padding: 14px 28px; font-size: 15px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          電話で問い合わせる
-        </a>
+        <p class="eyebrow" style="color:#d8c97a">FOR WORKERS</p>
+        <h2>働く人に、<br>ちょうどいい食堂。</h2>
+        <p>派手さよりも、早さ・量・温かさ。毎日の昼食や仕事帰りに使いやすい、地域の穴場です。</p>
       </div>
+      <div class="points">
+        <div class="point"><strong>提供が早い</strong><span>休憩時間にも立ち寄りやすい</span></div>
+        <div class="point"><strong>しっかり満腹</strong><span>丼・カレー・麺の組み合わせ</span></div>
+        <div class="point"><strong>気取らない</strong><span>一人でも入りやすい町食堂</span></div>
+        <div class="point"><strong>駐車場あり</strong><span>車での仕事途中にも便利</span></div>
+      </div>
+    </div>
+  </section>
 
-      <!-- 右：地図 -->
-      <div>
-        <h3 class="font-serif-jp text-xl font-bold mb-4" style="color: var(--brown-deep);">Googleマップで場所を確認</h3>
-        <div class="map-embed">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3133.484364918965!2d140.90292631069812!3d36.95592359030484!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6021135426de4cef%3A0xad0a6e2ee8d2fe23!2z44OA44Kk44OL44Oz44Kw5ZGz6YO35a62!5e0!3m2!1sja!2sjp!4v1781887488467!5m2!1sja!2sjp" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <section id="access">
+    <div class="wrap">
+      <p class="eyebrow">SHOP INFORMATION</p>
+      <h2 class="section-title">店舗情報</h2>
+      <div class="info-grid">
+        <div class="card">
+          <ul class="info-list">
+            <li><b>店名</b><span>ダイニング味郷家</span></li>
+            <li><b>住所</b><span>福島県いわき市小名浜花畑町48-18</span></li>
+            <li><b>電話</b><span><a href="tel:0246513836">0246-51-3836</a></span></li>
+            <li><b>営業時間</b><span>昼 11:00〜14:00<br>夜 17:00〜21:00</span></li>
+            <li><b>駐車場</b><span>あり</span></li>
+          </ul>
+          <p class="notice">営業時間・休業日は変更になる場合があります。来店前に電話またはGoogleマップでご確認ください。</p>
         </div>
-
-        <a href="https://maps.google.com/?q=福島県いわき市小名浜花畑町48-18" target="_blank" rel="noopener" class="btn-secondary-hero mt-4 inline-flex" style="background: white; color: var(--brown); border: 1px solid var(--line); padding: 12px 20px; font-size: 14px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Googleマップを開く
-        </a>
-
-        <div class="mt-6 p-4 bg-white rounded-lg border border-gray-200 text-sm">
-          <div class="font-bold mb-2" style="color: var(--brown-deep);">駐車場について</div>
-          <p class="text-gray-600 text-xs leading-relaxed">店舗横に専用駐車場がございます。満車の場合は近隣のコインパーキングをご利用ください。</p>
+        <div class="card">
+          <h3 style="margin-top:0;font-size:24px">迷わず来店できます</h3>
+          <p style="color:var(--muted)">初めての方はGoogleマップを開くと便利です。</p>
+          <div class="actions">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">地図を開く</a>
+            <a class="btn secondary" href="tel:0246513836">0246-51-3836</a>
+          </div>
         </div>
       </div>
-
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- ============ CTA ============ -->
-<section class="cta-section">
-  <div class="container-x text-center relative z-10">
-    <h2 class="font-serif-jp text-3xl md:text-4xl font-bold mb-4">予約不要。気軽にお越しください。</h2>
-    <p class="text-base mb-8 opacity-90">特別な日でなくても。ひとりでも、ご家族でも。<br/>いわきでの食事に、ぜひお立ち寄りください。</p>
-
-    <div class="flex flex-wrap gap-4 justify-center">
-      <a href="tel:0246-51-3836" class="btn-primary-hero">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        0246-51-3836
-      </a>
-      <a href="#access" class="btn-secondary-hero">
-        アクセスを確認
-      </a>
-    </div>
-
-    <p class="text-xs opacity-70 mt-6">営業時間：11:00〜14:00 / 17:00〜21:00（不定休）・予約不要</p>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
 <footer>
-  <div class="container-x">
-    <div class="grid md:grid-cols-2 gap-8">
-      <div>
-        <div class="flex items-center gap-3 mb-3">
-          <div class="logo-mark" style="background: var(--accent); color: white;">味</div>
-          <div>
-            <div class="font-serif-jp text-lg font-bold" style="color: white;">ダイニング味郷家</div>
-            <div class="text-xs opacity-70">いわき市小名浜｜食堂・居酒屋</div>
-          </div>
-        </div>
-        <p class="text-xs leading-relaxed opacity-80">
-          福島県いわき市小名浜花畑町48-18<br/>
-          TEL：0246-51-3836<br/>
-          営業時間：11:00〜14:00 / 17:00〜21:00（不定休）
-        </p>
-      </div>
-      <div class="text-xs opacity-70 md:text-right">
-        <div class="mb-2">— 改修モックアップ —</div>
-        <div>制作：いわきWeb改善ラボ</div>
-        <div class="mt-1 opacity-60">本HPは LP（Web改善ラボ）の実績として公開予定</div>
-      </div>
-    </div>
-  </div>
+  <div class="wrap">© ダイニング味郷家<br>このページは店舗確認用の試作サイトです。</div>
 </footer>
 
-<!-- モバイル用フローティングCTA -->
-<div class="float-cta">
-  <a href="tel:0246-51-3836" class="flex items-center justify-center gap-2 text-white">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-    電話する（0246-51-3836）
-  </a>
+<div class="mobile-bar">
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B0%8F%E5%90%8D%E6%B5%9C%E8%8A%B1%E7%95%91%E7%94%BA48-18" target="_blank" rel="noopener">地図を開く</a>
+  <a class="call" href="tel:0246513836">電話する</a>
 </div>
-
 </body>
 </html>
