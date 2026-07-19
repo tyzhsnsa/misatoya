@@ -282,6 +282,7 @@
     background: rgba(42,31,20,0.78); color: white;
     padding: 6px 10px; border-radius: 4px;
     font-size: 12px; font-weight: 700;
+    pointer-events: none;
   }
   .menu-board-pair {
     display: grid;
@@ -294,6 +295,94 @@
     object-fit: contain;
     object-position: center;
     background: #F8EEF0;
+  }
+  .menu-board-zoom {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: #F8EEF0;
+    cursor: zoom-in;
+  }
+  .menu-board-zoom img {
+    width: 100%;
+    height: 100%;
+    transition: transform .2s ease;
+  }
+  .menu-board-zoom:hover img { transform: scale(1.02); }
+  .menu-board-zoom:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .menu-board-zoom-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    color: var(--brown-deep);
+    box-shadow: 0 2px 8px rgba(42,31,20,0.22);
+    pointer-events: none;
+  }
+
+  /* Menu image lightbox */
+  body.lightbox-open { overflow: hidden; }
+  .image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: rgba(24,18,12,0.94);
+    backdrop-filter: blur(4px);
+  }
+  .image-lightbox[hidden] { display: none !important; }
+  .image-lightbox-dialog {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .image-lightbox-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(96vw, 1600px);
+    max-height: calc(100dvh - 32px);
+    object-fit: contain;
+    background: white;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.42);
+    touch-action: pinch-zoom;
+  }
+  .image-lightbox-close {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 1001;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    color: var(--brown-deep);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.28);
+    cursor: pointer;
+  }
+  .image-lightbox-close:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
 
   /* Recommendation */
@@ -624,7 +713,7 @@
 
     <div class="gallery-grid mt-12">
       <div class="gallery-photo" data-caption="店舗外観">
-        <img src="assets/misatoya7.jpg" alt="道路沿いにあるダイニング味郷家の看板と店舗外観" loading="lazy" />
+        <img src="assets/misatoya6.jpg" alt="ダイニング味郷家の入口と店舗外観" loading="lazy" />
       </div>
 
       <div class="gallery-photo" data-caption="カウンター席">
@@ -636,8 +725,18 @@
       </div>
 
       <div class="gallery-photo menu-board-pair" data-caption="店内メニュー表">
-        <img src="assets/menu-board-wide.jpg" alt="親子丼セットやラーメンセットなどを掲載した店内メニュー表" loading="lazy" decoding="async" style="object-position: center 50%;" />
-        <img src="assets/menu-board-detail.jpg" alt="ミニそば、ミニカレー、ミニうどん、ミニラーメンを掲載したメニュー表の詳細" loading="lazy" decoding="async" />
+        <button type="button" class="menu-board-zoom" data-lightbox-src="assets/menu-board-wide.jpg" aria-label="店内メニュー表を拡大表示">
+          <img src="assets/menu-board-wide.jpg" alt="親子丼セットやラーメンセットなどを掲載した店内メニュー表" loading="lazy" decoding="async" style="object-position: center 50%;" />
+          <span class="menu-board-zoom-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+          </span>
+        </button>
+        <button type="button" class="menu-board-zoom" data-lightbox-src="assets/menu-board-detail.jpg" aria-label="店内メニュー表の詳細を拡大表示">
+          <img src="assets/menu-board-detail.jpg" alt="ミニそば、ミニカレー、ミニうどん、ミニラーメンを掲載したメニュー表の詳細" loading="lazy" decoding="async" />
+          <span class="menu-board-zoom-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -830,6 +929,61 @@
     電話する（0246-51-3836）
   </a>
 </div>
+
+<div class="image-lightbox" id="menu-image-lightbox" hidden aria-hidden="true">
+  <div class="image-lightbox-dialog" role="dialog" aria-modal="true" aria-label="店内メニュー表の拡大画像">
+    <img class="image-lightbox-image" id="menu-image-lightbox-image" alt="" />
+  </div>
+  <button type="button" class="image-lightbox-close" data-lightbox-close aria-label="拡大表示を閉じる" title="閉じる">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<script>
+  (() => {
+    const lightbox = document.getElementById('menu-image-lightbox');
+    const lightboxImage = document.getElementById('menu-image-lightbox-image');
+    const closeButton = lightbox?.querySelector('[data-lightbox-close]');
+    const triggers = document.querySelectorAll('.menu-board-zoom');
+    let activeTrigger = null;
+
+    if (!lightbox || !lightboxImage || !closeButton) return;
+
+    const openLightbox = (trigger) => {
+      const sourceImage = trigger.querySelector('img');
+      activeTrigger = trigger;
+      lightboxImage.src = trigger.dataset.lightboxSrc;
+      lightboxImage.alt = sourceImage?.alt || '店内メニュー表';
+      lightbox.hidden = false;
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+      closeButton.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      lightboxImage.removeAttribute('src');
+      activeTrigger?.focus();
+      activeTrigger = null;
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openLightbox(trigger));
+    });
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox || event.target === closeButton || closeButton.contains(event.target)) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  })();
+</script>
 
 </body>
 </html>
