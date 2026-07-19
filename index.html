@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ダイニング味郷家｜福島県いわき市の食堂・居酒屋・定食 — 改修モックアップ</title>
+<title>ダイニング味郷家｜福島県いわき市の食堂・居酒屋・定食</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
@@ -59,28 +59,36 @@
 
   /* Hero */
   .hero {
-    background:
-      linear-gradient(180deg, rgba(58,36,16,0.7) 0%, rgba(58,36,16,0.4) 50%, rgba(58,36,16,0.85) 100%),
-      #6B4A2A;
+    background: var(--brown-deep);
     color: white;
     position: relative;
     overflow: hidden;
     min-height: 560px;
     display: flex; align-items: center;
   }
-  /* 写真が入った後のHero想定：背景に外観写真 */
-  .hero-bg-placeholder {
+  .hero-bg-photo {
+    position: absolute; inset: 0;
+    background: var(--brown-deep);
+  }
+  .hero-bg-photo::before {
+    content: "";
+    position: absolute; inset: -16px;
+    background: url("assets/misatoya6.jpg") center 44% / cover no-repeat;
+    filter: blur(12px);
+    opacity: 0.5;
+  }
+  .hero-bg-photo::after {
+    content: "";
     position: absolute; inset: 0;
     background:
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 10px, transparent 10px, transparent 20px),
-      linear-gradient(135deg, #5C3A1E 0%, #3A2410 100%);
-    display: flex; align-items: center; justify-content: center;
+      linear-gradient(90deg, rgba(42,31,20,0.94) 0%, rgba(42,31,20,0.82) 38%, rgba(42,31,20,0.35) 72%, rgba(42,31,20,0.48) 100%),
+      linear-gradient(180deg, rgba(42,31,20,0.18) 0%, rgba(42,31,20,0.08) 55%, rgba(42,31,20,0.72) 100%);
   }
-  .hero-bg-placeholder .label {
-    background: rgba(255,255,255,0.1);
-    border: 1px dashed rgba(255,255,255,0.4);
-    padding: 12px 24px; border-radius: 6px;
-    font-size: 13px; color: rgba(255,255,255,0.7);
+  .hero-bg-photo img {
+    position: absolute; top: 0; right: 0;
+    width: min(64vw, 760px); height: 100%;
+    object-fit: cover; object-position: center 44%;
+    display: block;
   }
   .hero-content { position: relative; z-index: 1; }
 
@@ -161,34 +169,28 @@
     color: var(--ink-soft); font-size: 16px; margin-top: 16px; line-height: 1.8;
   }
 
-  /* 写真プレースホルダー（明確に「ここに何を入れるか」を示す） */
-  .photo-placeholder {
-    background:
-      repeating-linear-gradient(45deg, #F0E8D8 0, #F0E8D8 8px, #FAF6EE 8px, #FAF6EE 16px);
-    border: 2px dashed var(--gold);
-    border-radius: 12px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 24px;
-    color: var(--brown);
-    position: relative;
-    min-height: 200px;
-  }
-  .photo-placeholder .icon {
-    width: 32px; height: 32px;
-    color: var(--gold); margin-bottom: 8px;
-  }
-  .photo-placeholder .title {
-    font-weight: 700; font-size: 13px;
-    color: var(--brown);
-  }
-  .photo-placeholder .hint {
-    font-size: 11px; color: var(--ink-soft);
-    margin-top: 4px;
-  }
-
   /* About */
   .about-section { background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .owner-photo {
+    position: relative;
+    aspect-ratio: 4/5;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--brown-deep);
+  }
+  .owner-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 44%;
+    display: block;
+  }
+  .owner-photo figcaption {
+    position: absolute; left: 16px; bottom: 16px;
+    background: rgba(42,31,20,0.78); color: white;
+    padding: 6px 10px; border-radius: 4px;
+    font-size: 12px; font-weight: 700;
+  }
   .owner-card {
     display: flex; gap: 24px; align-items: center;
     background: var(--bg); border-radius: 16px;
@@ -200,6 +202,17 @@
     background: linear-gradient(135deg, #F0E8D8, var(--accent-soft));
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid white;
+    box-shadow: 0 4px 12px rgba(58,36,16,0.12);
+  }
+  .owner-avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    transform: scale(2.05);
+    transform-origin: 50% 38%;
+    display: block;
   }
 
   /* Menu */
@@ -211,6 +224,13 @@
   .menu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(58,36,16,0.1); }
   .menu-card .photo {
     aspect-ratio: 4/3;
+    overflow: hidden;
+    background: #EDE6DB;
+  }
+  .menu-card .photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .menu-card .body {
     padding: 16px 20px;
@@ -245,6 +265,36 @@
   }
   .gallery-grid > :nth-child(1) { grid-column: span 2; grid-row: span 2; }
   .gallery-grid > :nth-child(4) { grid-column: span 2; }
+  .gallery-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--brown-deep);
+  }
+  .gallery-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 44%;
+    display: block;
+  }
+  .gallery-photo::after {
+    content: attr(data-caption);
+    position: absolute; left: 16px; bottom: 16px;
+    background: rgba(42,31,20,0.78); color: white;
+    padding: 6px 10px; border-radius: 4px;
+    font-size: 12px; font-weight: 700;
+  }
+  .menu-board-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    gap: 6px;
+    padding: 6px;
+    background: #E8CBD0;
+  }
+  .menu-board-pair img {
+    object-fit: contain;
+    object-position: center;
+    background: #F8EEF0;
+  }
 
   /* Recommendation */
   .recommend-card {
@@ -330,6 +380,15 @@
     .float-cta { display: block; }
     .hero h1 { font-size: 36px; }
     .hero-tagline { font-size: 16px; }
+    .hero-bg-photo img {
+      width: 100%;
+      object-position: center 44%;
+    }
+    .hero-bg-photo::after {
+      background:
+        linear-gradient(90deg, rgba(42,31,20,0.84) 0%, rgba(42,31,20,0.48) 100%),
+        linear-gradient(180deg, rgba(42,31,20,0.12) 0%, rgba(42,31,20,0.2) 55%, rgba(42,31,20,0.78) 100%);
+    }
     .gallery-grid {
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 160px 160px 160px;
@@ -340,11 +399,6 @@
 </style>
 </head>
 <body>
-
-<!-- モックアップバナー -->
-<div style="background: var(--brown-deep); color: #FBBF24; text-align: center; padding: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;">
-  ※ 改修案モックアップ — 写真は差し替え前提。枠線内の文言は撮影時のガイドです
-</div>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header">
@@ -371,9 +425,8 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <!-- 外観写真想定の背景エリア -->
-  <div class="hero-bg-placeholder">
-    <div class="label">📷 外観写真（昼）を背景に設定予定</div>
+  <div class="hero-bg-photo" aria-hidden="true">
+    <img src="assets/misatoya6.jpg" alt="" />
   </div>
 
   <div class="container-x hero-content">
@@ -389,8 +442,9 @@
       気軽に楽しめる地元の食堂。
     </p>
 
-    <!-- 営業状態バッジ（実装時はJSで現在時刻に合わせて動的表示） -->
-    <div class="open-badge">営業中 / 17:00〜21:00</div>
+    <!-- 夜の営業時間 -->
+    <div class="open-badge">夜営業 17:00〜23:00</div>
+    <p class="mt-2 text-xs" style="color: rgba(255,255,255,0.78);">※ 状況により21:30頃に早仕舞いする場合があります。</p>
 
     <div class="hero-features">
       <div class="feat">
@@ -425,12 +479,11 @@
   <div class="container-x">
     <div class="grid md:grid-cols-2 gap-12 items-center">
 
-      <!-- 左：店主写真 -->
-      <div class="photo-placeholder" style="aspect-ratio: 4/5; min-height: 320px;">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <div class="title">店主の写真</div>
-        <div class="hint">エプロン姿、厨房で調理中など</div>
-      </div>
+      <!-- 左：店主イメージ -->
+      <figure class="owner-photo">
+        <img src="assets/owner-illustration.jpg" alt="厨房に立つ味郷家店主のイメージイラスト" loading="lazy" decoding="async" />
+        <figcaption>店主イメージ</figcaption>
+      </figure>
 
       <!-- 右：テキスト -->
       <div>
@@ -476,7 +529,7 @@
         <!-- 店主の一言 -->
         <div class="owner-card mt-8">
           <div class="owner-avatar">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5C3A1E" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <img src="assets/owner-illustration.jpg" alt="" aria-hidden="true" />
           </div>
           <div>
             <div class="text-xs text-gray-500 mb-1">店主からの一言</div>
@@ -503,61 +556,52 @@
 
     <div class="grid md:grid-cols-2 gap-6 mt-12">
 
-      <!-- 親子丼 -->
+      <!-- 親子丼セット -->
       <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">親子丼の写真</div>
-          <div class="hint">出来立て、湯気が立つくらい</div>
+        <div class="photo">
+          <img src="assets/oyakodon-set.jpg" alt="親子丼、ラーメン、サラダ、漬物が付いた親子丼セット" loading="lazy" decoding="async" style="object-position: center 74%;" />
         </div>
         <div class="body">
-          <div class="name">親子丼</div>
-          <div class="desc">地元の卵を使用、出汁は毎朝手作り。ふんわり卵とだしの香りが広がる、どこか懐かしい定番メニュー。</div>
-          <div class="price"><span class="yen">¥</span>780</div>
+          <div class="name">親子丼セット</div>
+          <div class="desc">ふんわり卵の親子丼に、ラーメン、サラダ、漬物が付いた満足感のあるセットです。</div>
+          <div class="price"><span class="yen">¥</span>1,100</div>
           <div class="feature-tag">看板メニュー</div>
         </div>
       </article>
 
-      <!-- ラーメン -->
+      <!-- ラーメンセット -->
       <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">ラーメンの写真</div>
-          <div class="hint">チャーシューが見える角度</div>
+        <div class="photo">
+          <img src="assets/ramen-set.jpg" alt="ラーメン、ミニ親子丼、サラダ、漬物が付いたラーメンセット" loading="lazy" decoding="async" style="object-position: center 76%;" />
         </div>
         <div class="body">
-          <div class="name">ラーメン</div>
-          <div class="desc">食事にも締めにも合う、ほっとする味わいの一杯。チャーシューの旨味が溶け込んだスープが特徴。</div>
-          <div class="price"><span class="yen">¥</span>750</div>
+          <div class="name">ラーメンセット</div>
+          <div class="desc">野菜たっぷりのラーメンに、ミニ親子丼、サラダ、漬物を添えたボリュームのあるセットです。</div>
+          <div class="price"><span class="yen">¥</span>1,000</div>
         </div>
       </article>
 
-      <!-- 定食 -->
+      <!-- カツ丼セット -->
       <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">定食の写真</div>
-          <div class="hint">ご飯・おかず・汁物が並んだ状態</div>
+        <div class="photo">
+          <img src="assets/katsudon-set.jpg" alt="カツ丼、味噌汁、サラダ、漬物が付いたカツ丼セット" loading="lazy" decoding="async" style="object-position: center 80%;" />
         </div>
         <div class="body">
-          <div class="name">日替わり定食</div>
-          <div class="desc">ご飯・おかず・汁物付きでしっかり食べたい方に。その日の料理はお電話でお問い合わせください。</div>
+          <div class="name">カツ丼セット</div>
+          <div class="desc">卵でとじたカツ丼に、味噌汁、サラダ、漬物が付いた食べ応えのあるセットです。</div>
+          <div class="price"><span class="yen">¥</span>1,300</div>
+        </div>
+      </article>
+
+      <!-- カレーセット -->
+      <article class="menu-card">
+        <div class="photo">
+          <img src="assets/curry-set.jpg" alt="カレーライス、ラーメン、サラダ、漬物が付いたカレーセット" loading="lazy" decoding="async" style="object-position: center center;" />
+        </div>
+        <div class="body">
+          <div class="name">カレーセット</div>
+          <div class="desc">カレーライスに、ラーメン、サラダ、漬物が付いた、お腹いっぱい楽しめるセットです。</div>
           <div class="price"><span class="yen">¥</span>900</div>
-        </div>
-      </article>
-
-      <!-- 季節限定 -->
-      <article class="menu-card">
-        <div class="photo photo-placeholder" style="min-height: 220px; border-radius: 0; border: none; border-bottom: 2px dashed var(--gold);">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <div class="title">季節メニューの写真</div>
-          <div class="hint">現在提供中の一品</div>
-        </div>
-        <div class="body">
-          <div class="name">季節限定メニュー</div>
-          <div class="desc">旬の食材を使った期間限定の一品。提供時期はお店にお問い合わせください。</div>
-          <div class="price"><span class="yen">¥</span>980<span class="text-sm text-gray-400">〜</span></div>
-          <div class="feature-tag">期間限定</div>
         </div>
       </article>
 
@@ -575,38 +619,25 @@
     <div class="text-center max-w-2xl mx-auto">
       <span class="eyebrow">GALLERY</span>
       <h2>料理とお店の雰囲気</h2>
-      <p class="lead">写真は実データに差し替え予定。枠内のガイドを見て撮影ください。</p>
+      <p class="lead">外観、カウンター席、テーブル席、店内のメニュー表をご覧いただけます。</p>
     </div>
 
     <div class="gallery-grid mt-12">
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
-        <div class="title">外観写真（大）</div>
-        <div class="hint">昼・正面から</div>
+      <div class="gallery-photo" data-caption="店舗外観">
+        <img src="assets/misatoya7.jpg" alt="道路沿いにあるダイニング味郷家の看板と店舗外観" loading="lazy" />
       </div>
 
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
-        <div class="title">カウンター席</div>
-        <div class="hint">座った視点でも</div>
+      <div class="gallery-photo" data-caption="カウンター席">
+        <img src="assets/counter-seats.jpg" alt="一人でも利用しやすい店内のカウンター席" loading="lazy" decoding="async" style="object-position: center 62%;" />
       </div>
 
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
-        <div class="title">テーブル席</div>
-        <div class="hint">食事風景があれば</div>
+      <div class="gallery-photo" data-caption="テーブル席">
+        <img src="assets/table-seats.jpg" alt="家族やグループで利用できる店内のテーブル席" loading="lazy" decoding="async" style="object-position: center 78%;" />
       </div>
 
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <div class="title">看板メニュー集合写真</div>
-        <div class="hint">親子丼・ラーメン・定食を並べて</div>
-      </div>
-
-      <div class="photo-placeholder">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <div class="title">もう一品</div>
-        <div class="hint">店主のおすすめ</div>
+      <div class="gallery-photo menu-board-pair" data-caption="店内メニュー表">
+        <img src="assets/menu-board-wide.jpg" alt="親子丼セットやラーメンセットなどを掲載した店内メニュー表" loading="lazy" decoding="async" style="object-position: center 50%;" />
+        <img src="assets/menu-board-detail.jpg" alt="ミニそば、ミニカレー、ミニうどん、ミニラーメンを掲載したメニュー表の詳細" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
@@ -692,7 +723,8 @@
             <div class="key">営業時間</div>
             <div class="val">
               <div>昼：11:00 〜 14:00</div>
-              <div>夜：17:00 〜 21:00</div>
+              <div>夜：17:00 〜 23:00</div>
+              <div class="mt-2 text-xs" style="color: var(--accent);">※ 状況により21:30頃に早仕舞いする場合があります。遅い時間にご来店の際は、事前にお電話でご確認ください。</div>
             </div>
           </div>
           <div class="info-row">
@@ -715,7 +747,7 @@
             <div class="key">平均予算</div>
             <div class="val">
               <div>昼：¥800 〜 ¥1,000</div>
-              <div>夜：¥1,500 〜 ¥2,500</div>
+              <div>夜：¥1,000 〜 ¥1,500</div>
             </div>
           </div>
         </div>
@@ -764,14 +796,14 @@
       </a>
     </div>
 
-    <p class="text-xs opacity-70 mt-6">営業時間：11:00〜14:00 / 17:00〜21:00（不定休）・予約不要</p>
+    <p class="text-xs opacity-70 mt-6">営業時間：11:00〜14:00 / 17:00〜23:00（不定休）・予約不要<br/>※ 状況により21:30頃に早仕舞いする場合があります。</p>
   </div>
 </section>
 
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="container-x">
-    <div class="grid md:grid-cols-2 gap-8">
+    <div class="max-w-xl">
       <div>
         <div class="flex items-center gap-3 mb-3">
           <div class="logo-mark" style="background: var(--accent); color: white;">味</div>
@@ -783,13 +815,9 @@
         <p class="text-xs leading-relaxed opacity-80">
           福島県いわき市小名浜花畑町48-18<br/>
           TEL：0246-51-3836<br/>
-          営業時間：11:00〜14:00 / 17:00〜21:00（不定休）
+          営業時間：11:00〜14:00 / 17:00〜23:00（不定休）<br/>
+          ※ 状況により21:30頃に早仕舞いする場合があります。
         </p>
-      </div>
-      <div class="text-xs opacity-70 md:text-right">
-        <div class="mb-2">— 改修モックアップ —</div>
-        <div>制作：いわきWeb改善ラボ</div>
-        <div class="mt-1 opacity-60">本HPは LP（Web改善ラボ）の実績として公開予定</div>
       </div>
     </div>
   </div>
