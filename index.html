@@ -48,15 +48,6 @@
     font-size: 14px; transition: color .2s;
   }
   .nav-link:hover { color: var(--accent); }
-  .btn-call {
-    background: var(--accent); color: white;
-    padding: 8px 16px; border-radius: 6px;
-    font-weight: 700; font-size: 13px;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: background .2s;
-  }
-  .btn-call:hover { background: #B04830; }
-
   /* Hero */
   .hero {
     background: var(--brown-deep);
@@ -139,20 +130,16 @@
   }
   .btn-secondary-hero:hover { background: rgba(255,255,255,0.2); }
 
-  /* 営業状態バッジ */
+  /* 営業時間 */
   .open-badge {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
     background: rgba(74, 103, 65, 0.85);
-    color: white; padding: 6px 14px;
-    border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: white; padding: 9px 14px;
+    border-radius: 6px; font-size: 12px;
     margin-top: 20px;
   }
-  .open-badge::before {
-    content: ""; width: 8px; height: 8px;
-    background: #6EE76E; border-radius: 999px;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+  .open-badge strong { font-weight: 700; }
+  .open-badge .hours-sunday { color: rgba(255,255,255,0.82); }
 
   /* Sections */
   .section { padding: 80px 0; }
@@ -255,6 +242,17 @@
     padding: 2px 8px; border-radius: 4px;
     margin-top: 8px; font-weight: 700;
   }
+  .menu-update-notice {
+    max-width: 720px;
+    margin: 24px auto 0;
+    padding: 14px 18px;
+    border-left: 4px solid var(--accent);
+    background: #FFF8F3;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .menu-update-notice strong { color: var(--brown-deep); }
 
   /* Gallery */
   .gallery-grid {
@@ -329,6 +327,13 @@
     color: var(--brown-deep);
     box-shadow: 0 2px 8px rgba(42,31,20,0.22);
     pointer-events: none;
+  }
+  .menu-board-note {
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
   }
 
   /* Menu image lightbox */
@@ -455,20 +460,37 @@
     padding: 40px 0; font-size: 13px;
   }
 
-  /* Floating CTA (mobile) */
-  .float-cta {
-    position: fixed; bottom: 16px; left: 16px; right: 16px;
-    background: var(--accent); color: white;
-    padding: 14px; border-radius: 10px;
-    text-align: center; font-weight: 700;
-    box-shadow: 0 6px 20px rgba(200,85,61,0.4);
-    display: none;
-    z-index: 90;
-  }
   @media (max-width: 768px) {
-    .float-cta { display: block; }
+    .container-x { padding-left: 16px; padding-right: 16px; }
+    .site-header .container-x { padding-top: 10px; padding-bottom: 10px; }
+    .site-header .logo-mark { width: 36px; height: 36px; font-size: 20px; }
+    .hero { min-height: 540px; }
     .hero h1 { font-size: 36px; }
     .hero-tagline { font-size: 16px; }
+    .open-badge { max-width: 100%; font-size: 11px; }
+    .section { padding: 48px 0; }
+    .section h2 { font-size: 28px; margin-top: 8px; letter-spacing: 0; }
+    .section h2.section-heading-nowrap { white-space: nowrap; }
+    .section .lead { font-size: 15px; margin-top: 12px; line-height: 1.7; }
+    .section .mt-12 { margin-top: 32px; }
+    .section .mt-10 { margin-top: 32px; }
+    .section .gap-12 { gap: 32px; }
+    .owner-card { gap: 16px; padding: 16px; }
+    .owner-avatar { width: 72px; height: 72px; }
+    .menu-update-notice { margin-top: 20px; padding: 12px 14px; font-size: 13px; }
+    .recommend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .recommend-card { padding: 16px 12px; }
+    .recommend-icon { width: 48px; height: 48px; }
+    .info-row {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 10px;
+      padding: 13px 14px;
+    }
+    .info-row .key { font-size: 12px; }
+    .info-row .val { min-width: 0; line-height: 1.6; }
+    .map-embed { aspect-ratio: 4/3; }
+    .cta-section { padding: 48px 0; }
+    footer { padding: 32px 0; }
     .hero-bg-photo img {
       width: 100%;
       object-position: center 44%;
@@ -505,10 +527,6 @@
       <a href="#gallery" class="nav-link">店内・料理</a>
       <a href="#access" class="nav-link">アクセス</a>
     </nav>
-    <a href="tel:0246-51-3836" class="btn-call">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      0246-51-3836
-    </a>
   </div>
 </header>
 
@@ -531,9 +549,10 @@
       気軽に楽しめる地元の食堂。
     </p>
 
-    <!-- 夜の営業時間 -->
-    <div class="open-badge">夜営業 17:00〜23:00</div>
-    <p class="mt-2 text-xs" style="color: rgba(255,255,255,0.78);">※ 状況により21:30頃に早仕舞いする場合があります。</p>
+    <div class="open-badge" aria-label="営業時間">
+      <span>月〜土 <strong>11:30〜14:30 / 18:00〜21:30</strong></span>
+      <span class="hours-sunday">日曜 <strong>11:30〜21:30</strong></span>
+    </div>
 
     <div class="hero-features">
       <div class="feat">
@@ -551,11 +570,7 @@
     </div>
 
     <div class="hero-cta">
-      <a href="tel:0246-51-3836" class="btn-primary-hero">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        電話でお問い合わせ
-      </a>
-      <a href="#access" class="btn-secondary-hero">
+      <a href="#access" class="btn-primary-hero">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
         アクセスを見る
       </a>
@@ -643,6 +658,11 @@
       <p class="lead">手作りの温かい料理。いわき市にお住まいの方、仕事帰りの方、ぜひ一度お立ち寄りください。</p>
     </div>
 
+    <div class="menu-update-notice">
+      <strong>セットの選べる一品について</strong><br/>
+      ミニラーメンの提供を終了し、現在は親子丼に変更しています。
+    </div>
+
     <div class="grid md:grid-cols-2 gap-6 mt-12">
 
       <!-- 親子丼セット -->
@@ -707,7 +727,7 @@
   <div class="container-x">
     <div class="text-center max-w-2xl mx-auto">
       <span class="eyebrow">GALLERY</span>
-      <h2>料理とお店の雰囲気</h2>
+      <h2 class="section-heading-nowrap">料理とお店の雰囲気</h2>
       <p class="lead">外観、カウンター席、テーブル席、店内のメニュー表をご覧いただけます。</p>
     </div>
 
@@ -732,13 +752,16 @@
           </span>
         </button>
         <button type="button" class="menu-board-zoom" data-lightbox-src="assets/menu-board-detail.jpg" aria-label="店内メニュー表の詳細を拡大表示">
-          <img src="assets/menu-board-detail.jpg" alt="ミニそば、ミニカレー、ミニうどん、ミニラーメンを掲載したメニュー表の詳細" loading="lazy" decoding="async" />
+          <img src="assets/menu-board-detail.jpg" alt="ミニラーメンなど旧内容を含む店内メニュー表の詳細" loading="lazy" decoding="async" />
           <span class="menu-board-zoom-icon" aria-hidden="true">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
           </span>
         </button>
       </div>
     </div>
+    <p class="menu-board-note">
+      ※ 店内メニュー表の写真には旧内容が含まれています。セットの選べる一品は、ミニラーメンから親子丼へ変更されています。
+    </p>
   </div>
 </section>
 
@@ -747,11 +770,11 @@
   <div class="container-x">
     <div class="text-center max-w-2xl mx-auto">
       <span class="eyebrow">RECOMMEND</span>
-      <h2>こんな方におすすめ</h2>
+      <h2 class="section-heading-nowrap">こんな方におすすめ</h2>
       <p class="lead">日常の食事から、仕事帰り、観光・移動中の立ち寄りまで。</p>
     </div>
 
-    <div class="grid md:grid-cols-4 gap-6 mt-12">
+    <div class="recommend-grid grid md:grid-cols-4 gap-6 mt-12">
       <div class="recommend-card">
         <div class="recommend-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -792,7 +815,7 @@
   <div class="container-x">
     <div class="text-center max-w-2xl mx-auto">
       <span class="eyebrow">ACCESS</span>
-      <h2>アクセス・営業情報</h2>
+      <h2 class="section-heading-nowrap">アクセス・営業情報</h2>
     </div>
 
     <div class="grid md:grid-cols-2 gap-8 mt-12">
@@ -813,17 +836,13 @@
             <div class="val">福島県いわき市小名浜花畑町48-18</div>
           </div>
           <div class="info-row">
-            <div class="key">電話番号</div>
-            <div class="val">
-              <a href="tel:0246-51-3836" class="text-orange-700 font-bold underline">0246-51-3836</a>
-            </div>
-          </div>
-          <div class="info-row">
             <div class="key">営業時間</div>
             <div class="val">
-              <div>昼：11:00 〜 14:00</div>
-              <div>夜：17:00 〜 23:00</div>
-              <div class="mt-2 text-xs" style="color: var(--accent);">※ 状況により21:30頃に早仕舞いする場合があります。遅い時間にご来店の際は、事前にお電話でご確認ください。</div>
+              <div><strong>月〜土</strong></div>
+              <div>昼：11:30 〜 14:30</div>
+              <div>夜：18:00 〜 21:30</div>
+              <div class="mt-2"><strong>日曜</strong></div>
+              <div>11:30 〜 21:30</div>
             </div>
           </div>
           <div class="info-row">
@@ -850,11 +869,6 @@
             </div>
           </div>
         </div>
-
-        <a href="tel:0246-51-3836" class="btn-call mt-6 inline-flex" style="padding: 14px 28px; font-size: 15px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          電話で問い合わせる
-        </a>
       </div>
 
       <!-- 右：地図 -->
@@ -886,16 +900,13 @@
     <p class="text-base mb-8 opacity-90">特別な日でなくても。ひとりでも、ご家族でも。<br/>いわきでの食事に、ぜひお立ち寄りください。</p>
 
     <div class="flex flex-wrap gap-4 justify-center">
-      <a href="tel:0246-51-3836" class="btn-primary-hero">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        0246-51-3836
-      </a>
-      <a href="#access" class="btn-secondary-hero">
-        アクセスを確認
+      <a href="https://maps.google.com/?q=福島県いわき市小名浜花畑町48-18" target="_blank" rel="noopener" class="btn-primary-hero">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Googleマップを開く
       </a>
     </div>
 
-    <p class="text-xs opacity-70 mt-6">営業時間：11:00〜14:00 / 17:00〜23:00（不定休）・予約不要<br/>※ 状況により21:30頃に早仕舞いする場合があります。</p>
+    <p class="text-xs opacity-70 mt-6">月〜土：11:30〜14:30 / 18:00〜21:30<br/>日曜：11:30〜21:30（不定休）・予約不要</p>
   </div>
 </section>
 
@@ -913,22 +924,13 @@
         </div>
         <p class="text-xs leading-relaxed opacity-80">
           福島県いわき市小名浜花畑町48-18<br/>
-          TEL：0246-51-3836<br/>
-          営業時間：11:00〜14:00 / 17:00〜23:00（不定休）<br/>
-          ※ 状況により21:30頃に早仕舞いする場合があります。
+          月〜土：11:30〜14:30 / 18:00〜21:30<br/>
+          日曜：11:30〜21:30（不定休）
         </p>
       </div>
     </div>
   </div>
 </footer>
-
-<!-- モバイル用フローティングCTA -->
-<div class="float-cta">
-  <a href="tel:0246-51-3836" class="flex items-center justify-center gap-2 text-white">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-    電話する（0246-51-3836）
-  </a>
-</div>
 
 <div class="image-lightbox" id="menu-image-lightbox" hidden aria-hidden="true">
   <div class="image-lightbox-dialog" role="dialog" aria-modal="true" aria-label="店内メニュー表の拡大画像">
