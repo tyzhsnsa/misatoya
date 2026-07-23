@@ -242,17 +242,61 @@
     padding: 2px 8px; border-radius: 4px;
     margin-top: 8px; font-weight: 700;
   }
-  .menu-update-notice {
-    max-width: 720px;
+  .set-menu-guide {
+    max-width: 760px;
     margin: 24px auto 0;
-    padding: 14px 18px;
+    padding: 18px 20px;
+    border: 1px solid #E9CFC3;
     border-left: 4px solid var(--accent);
+    border-radius: 8px;
     background: #FFF8F3;
     color: var(--ink-soft);
     font-size: 14px;
     line-height: 1.7;
   }
-  .menu-update-notice strong { color: var(--brown-deep); }
+  .set-menu-guide strong {
+    display: block;
+    color: var(--brown-deep);
+    font-family: "Noto Serif JP", serif;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .set-menu-guide p { margin-top: 6px; }
+  .set-choice-label {
+    margin-top: 14px;
+    color: var(--brown-deep);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .set-choice-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .set-choice-options li {
+    padding: 7px 8px;
+    border: 1px solid #D8B6A6;
+    border-radius: 6px;
+    background: white;
+    color: var(--brown-deep);
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .set-menu-guide .set-guide-note {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .photo-example-note {
+    padding: 7px 20px;
+    border-bottom: 1px solid var(--line);
+    background: #FFFDF9;
+    color: var(--ink-soft);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+  }
 
   /* Gallery */
   .gallery-grid {
@@ -477,7 +521,11 @@
     .section .gap-12 { gap: 32px; }
     .owner-card { gap: 16px; padding: 16px; }
     .owner-avatar { width: 72px; height: 72px; }
-    .menu-update-notice { margin-top: 20px; padding: 12px 14px; font-size: 13px; }
+    .set-menu-guide { margin-top: 20px; padding: 14px; font-size: 13px; }
+    .set-menu-guide strong { font-size: 16px; }
+    .set-choice-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .set-choice-options li { padding: 7px 4px; }
+    .photo-example-note { padding-left: 14px; padding-right: 14px; }
     .recommend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .recommend-card { padding: 16px 12px; }
     .recommend-icon { width: 48px; height: 48px; }
@@ -658,9 +706,17 @@
       <p class="lead">手作りの温かい料理。いわき市にお住まいの方、仕事帰りの方、ぜひ一度お立ち寄りください。</p>
     </div>
 
-    <div class="menu-update-notice">
-      <strong>セットの選べる一品について</strong><br/>
-      ミニラーメンの提供を終了し、現在は親子丼に変更しています。
+    <div class="set-menu-guide">
+      <strong>セットメニューは、お好きな一品を選べます</strong>
+      <p>各セットには、以下の4品からお好きな一品をお選びいただけます。</p>
+      <div class="set-choice-label">選べる一品</div>
+      <ul class="set-choice-options" aria-label="セットで選べる一品">
+        <li>ミニそば</li>
+        <li>ミニカレー</li>
+        <li>ミニうどん</li>
+        <li>親子丼</li>
+      </ul>
+      <p class="set-guide-note">※ 掲載写真は組み合わせの一例です。写真とは異なる一品もお選びいただけます。</p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 mt-12">
@@ -668,11 +724,12 @@
       <!-- 親子丼セット -->
       <article class="menu-card">
         <div class="photo">
-          <img src="assets/oyakodon-set.jpg" alt="親子丼、ラーメン、サラダ、漬物が付いた親子丼セット" loading="lazy" decoding="async" style="object-position: center 74%;" />
+          <img src="assets/oyakodon-set.jpg" alt="親子丼セットの組み合わせ例" loading="lazy" decoding="async" style="object-position: center 74%;" />
         </div>
+        <p class="photo-example-note">写真は組み合わせ例です</p>
         <div class="body">
           <div class="name">親子丼セット</div>
-          <div class="desc">ふんわり卵の親子丼に、ラーメン、サラダ、漬物が付いた満足感のあるセットです。</div>
+          <div class="desc">ふんわり卵の親子丼に、お好きな一品を選べる満足感のあるセットです。</div>
           <div class="price"><span class="yen">¥</span>1,100</div>
           <div class="feature-tag">看板メニュー</div>
         </div>
@@ -681,11 +738,12 @@
       <!-- ラーメンセット -->
       <article class="menu-card">
         <div class="photo">
-          <img src="assets/ramen-set.jpg" alt="ラーメン、ミニ親子丼、サラダ、漬物が付いたラーメンセット" loading="lazy" decoding="async" style="object-position: center 76%;" />
+          <img src="assets/ramen-set.jpg" alt="ラーメンセットの組み合わせ例" loading="lazy" decoding="async" style="object-position: center 76%;" />
         </div>
+        <p class="photo-example-note">写真は組み合わせ例です</p>
         <div class="body">
           <div class="name">ラーメンセット</div>
-          <div class="desc">野菜たっぷりのラーメンに、ミニ親子丼、サラダ、漬物を添えたボリュームのあるセットです。</div>
+          <div class="desc">野菜たっぷりのラーメンに、お好きな一品を選べるボリュームのあるセットです。</div>
           <div class="price"><span class="yen">¥</span>1,000</div>
         </div>
       </article>
@@ -693,11 +751,12 @@
       <!-- カツ丼セット -->
       <article class="menu-card">
         <div class="photo">
-          <img src="assets/katsudon-set.jpg" alt="カツ丼、味噌汁、サラダ、漬物が付いたカツ丼セット" loading="lazy" decoding="async" style="object-position: center 80%;" />
+          <img src="assets/katsudon-set.jpg" alt="カツ丼セットの組み合わせ例" loading="lazy" decoding="async" style="object-position: center 80%;" />
         </div>
+        <p class="photo-example-note">写真は組み合わせ例です</p>
         <div class="body">
           <div class="name">カツ丼セット</div>
-          <div class="desc">卵でとじたカツ丼に、味噌汁、サラダ、漬物が付いた食べ応えのあるセットです。</div>
+          <div class="desc">卵でとじたカツ丼に、お好きな一品を選べる食べ応えのあるセットです。</div>
           <div class="price"><span class="yen">¥</span>1,300</div>
         </div>
       </article>
@@ -705,11 +764,12 @@
       <!-- カレーセット -->
       <article class="menu-card">
         <div class="photo">
-          <img src="assets/curry-set.jpg" alt="カレーライス、ラーメン、サラダ、漬物が付いたカレーセット" loading="lazy" decoding="async" style="object-position: center center;" />
+          <img src="assets/curry-set.jpg" alt="カレーセットの組み合わせ例" loading="lazy" decoding="async" style="object-position: center center;" />
         </div>
+        <p class="photo-example-note">写真は組み合わせ例です</p>
         <div class="body">
           <div class="name">カレーセット</div>
-          <div class="desc">カレーライスに、ラーメン、サラダ、漬物が付いた、お腹いっぱい楽しめるセットです。</div>
+          <div class="desc">カレーライスに、お好きな一品を選べる、お腹いっぱい楽しめるセットです。</div>
           <div class="price"><span class="yen">¥</span>900</div>
         </div>
       </article>
@@ -752,7 +812,7 @@
           </span>
         </button>
         <button type="button" class="menu-board-zoom" data-lightbox-src="assets/menu-board-detail.jpg" aria-label="店内メニュー表の詳細を拡大表示">
-          <img src="assets/menu-board-detail.jpg" alt="ミニラーメンなど旧内容を含む店内メニュー表の詳細" loading="lazy" decoding="async" />
+          <img src="assets/menu-board-detail.jpg" alt="店内メニュー表の詳細" loading="lazy" decoding="async" />
           <span class="menu-board-zoom-icon" aria-hidden="true">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
           </span>
@@ -760,7 +820,7 @@
       </div>
     </div>
     <p class="menu-board-note">
-      ※ 店内メニュー表の写真には旧内容が含まれています。セットの選べる一品は、ミニラーメンから親子丼へ変更されています。
+      ※ メニュー表の写真は撮影時のものです。現在のセットは、ミニそば・ミニカレー・ミニうどん・親子丼から一品を選べます。
     </p>
   </div>
 </section>
@@ -864,8 +924,8 @@
           <div class="info-row">
             <div class="key">平均予算</div>
             <div class="val">
-              <div>昼：¥800 〜 ¥1,000</div>
-              <div>夜：¥1,000 〜 ¥1,500</div>
+              <div>昼：¥390 〜 ¥1,300</div>
+              <div>夜：¥390 〜 ¥1,500</div>
             </div>
           </div>
         </div>
